@@ -68,7 +68,9 @@ Al contrario de UDP, TCP es:
 
 ### Congestion Avoidance
 
+- Se entra en este modo cuando la ventana de congestión está por encima del ssthresh (momento que dejo el modo de SS). 
 
+- Se aumenta en 1 la *cwnd* cuando se reciben TODOS los paquetes de una ronda.
 
 
 
