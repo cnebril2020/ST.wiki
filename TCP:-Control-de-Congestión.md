@@ -24,12 +24,37 @@ Al contrario de UDP, TCP es:
 
 ## Envio de datos --> ver figura diapos (cada lado se cierra por separado).
 
+- El lado que envía primero el FIN está destinado a entrar en el estado TIME_WAIT antes de hacer el CLOSE definitivo. Este tiempo esta estipulado que durará 2min aprox. Aunque vaya bien tiene que esperar, ya que nunca lo va a saber.
 
+## Control de congestión
 
+- Control de flujo: el receptor no es capaz de procesar todo el tráfico por parte del emisor. Esto se soluciona con la ventana de flujo.
 
+- Control de congestión: router intermedio desbordado por el tráfico de emisor a receptor o viceversa. Dado que es difícil hacerlo de otra forma, serán los extremos quienes disminuyan la frecuencia de los segmentos enviados.
+     * Se suponen 3 cosas:
+       + Red **best effort**.
+       + La elección del siguiente paquete es FIFO.
+       + Si se llena el buffer, los siguientes se descartan.
 
+- Ventana de flujo perfecta/objetivo: RTT*BW (si uso una ventana menos, voy por debajo de lo que me permite el canal)
 
+## Ventana de control de congestión
 
+- Para hacer la estimación de cuantos paquetes enviar sin perderlos, se usa *cwnd*, que NO se incluye en los paquetes.
+
+- Nunca puedo excederme de la ventana de flujo, aunque no se pierda ningún paquete.
+
+- *Máxima ventana* para usar es la mínima entre la ventana de flujo y la de congestión.
+
+- *Ventana efectiva*: cantidad de bytes que me quedan por enviar, marcada por cualquier ventana.
+
+- Se considera que hay congestión cuando hay perdidas de paquetes, se asume que el paquete se pierde porque el tiempo que se espera antes de retransmitirlo es conservador (doble del RTT -> exponential backoff) y que no se ha retrasado el ACK. Se supone también que cuando se pierde un paquete es por congestión de un router. Si esto no se cumple, el control de TCP no funcionará correctamente.
+
+## Algoritmos de Control de Congestión 
+
+- Slow Start: se empieza con una ventana de congestión menor a la ventana de flujo. Mediremos la *cwnd* en segmentos (para pasar a bytes -> nº segmentos * MSS), y empezaremos con una *cwnd*={2, 3, 4}, dependiendo del MSS.
+
+- A medida que lleguen los ACK's de los segmentos enviados, uno por uno, se aumentará en 2 segmentos la *cwnd*. Este proceso se para hasta que se pierda un paquete.
 
 
 
