@@ -1,0 +1,10 @@
+Al contrario de UDP, TCP es:
+- Orientado a conexión: se establece la conexión previo al envío de datos.
+- Fiable: se reciben todos los datos y se pueden ordenar.
+- Stream: el tamaño de los segmentos de TCP NO es igual al que la unidad emisora quiere transmitir (lo elige TCP). El receptor también elige de que tamaño recibe el segmento.
+- Full duplex: tanto emisor como receptor PUEDEN enviar datos simultáneamente (cada paquete puede enviar y asentir datos).
+
+(Si en una máquina hay distintas conexiones TCP, se usan distintos puertos para cada una de ellas.)
+
+- Se enumeran bytes.
+- Nº ACK -> indica el primer byte que no se tiene (o el siguiente que se espera recibir).
