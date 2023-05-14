@@ -52,11 +52,21 @@ Al contrario de UDP, TCP es:
 
 ## Algoritmos de Control de Congestión 
 
+### Slow Start
+
+- Las conexiones empiezan con SS.
+
 - Slow Start: se empieza con una ventana de congestión menor a la ventana de flujo. Mediremos la *cwnd* en segmentos (para pasar a bytes -> nº segmentos * MSS), y empezaremos con una *cwnd*={2, 3, 4}, dependiendo del MSS.
 
-- A medida que lleguen los ACK's de los segmentos enviados, uno por uno, se aumentará en 2 segmentos la *cwnd*. Este proceso se para hasta que se pierda un paquete.
+- A medida que lleguen los ACK's de los segmentos enviados, se aumentará en 1 por cada paquete asentido en la cantidad total de segmentos de la *cwnd*. Este proceso se para hasta que se pierda un paquete o hasta que alcance la ventana de flujo.
 
+- Si al enviar un mensaje se pierde (timeout), es decir, no llega su ACK en el plazo previsto (2*RTT), se entra en el modo SS con *cwnd*=1 (da igual en que modo estuviésemos). Se calcula el *ssthresh* -> max(flightSize/2, 2*MSS), y se escala la ventana hasta llegar hasta el umbral donde entro en un nuevo modo CA.
 
+- FlightSize: paquetes en vuelo, es decir, el numero de segmentos o bytes que quedan pendientes de asentimiento.
+
+- Otra situación donde se entra en SS es tras inactividad de una conexión (Slow Start Restart).
+
+### Congestion Avoidance
 
 
 
