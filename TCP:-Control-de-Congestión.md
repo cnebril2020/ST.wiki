@@ -11,13 +11,35 @@ Al contrario de UDP, TCP es:
 ## Numero de asentimiento y ACK
 
 - Se enumeran bytes.
-- Nº ACK -> indica el primer byte que no se tiene (o el siguiente que se espera recibir).
+- Nº ACK -> indica el primer byte que FALTA (o el siguiente que se espera recibir).
 - RTT -> tiempo desde que se envía un segmento hasta recibe su asentimiento.
 - Plazo de retransmisión: cada paquete lleva un temporizador asociado para que le llegue el ACK, en caso contrario, se retransmite el paquete.
      * 2*RTT (media de todos los paquetes) = Plazo de retransmisión (conservador)
 - Exponential backoff: en cada retransmisión se dobla el plazo de retransmisión. 
 
-## Ventana anunciada
+## Ventana anunciada (o ventaja de flujo)
+
+- El receptor le dice al emisor, hasta que byte le permite enviar.
+- 101, Win=500 -> el primer byte que el receptor no deja transmitir es el 101+500=601.
+
+## Envio de datos --> ver figura diapos (cada lado se cierra por separado).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
