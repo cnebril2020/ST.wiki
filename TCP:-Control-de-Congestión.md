@@ -8,3 +8,6 @@ Al contrario de UDP, TCP es:
 
 - Se enumeran bytes.
 - Nº ACK -> indica el primer byte que no se tiene (o el siguiente que se espera recibir).
+- RTT -> tiempo desde que se envía un segmento hasta recibe su asentimiento.
+- Plazo de retransmisión: cada paquete lleva un temporizador asociado para que le llegue el ACK, en caso contrario, se retransmite el paquete.
+     * 2*RTT (media de todos los paquetes) = Plazo de retransmisión (conservador)
