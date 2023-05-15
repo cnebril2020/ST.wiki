@@ -68,15 +68,32 @@ Al contrario de UDP, TCP es:
 
 ### Congestion Avoidance
 
+- Se empieza con ventana = ssthresh.
+
 - Se entra en este modo cuando la ventana de congestión está por encima del ssthresh (momento que dejo el modo de SS). 
 
 - Se aumenta en 1 la *cwnd* cuando se reciben TODOS los paquetes de una ronda.
 
+- Solo se sale si hay una perdida.
 
+### Fast Retransmit
 
+- Se crea para evitar esperar 2*RTT cuando se produce un timeout. Se realiza una retransmisión rápida cuando se reciben 3 ACK's REPETIDOS (+ el primero -> 4 en total). Solo se retransmite el posible paquete perdido.
 
+- La presencia de ACK's repetidos, no necesaria significa que se ha perdido el paquete, puede haberse retrasado.
 
+- Se considera que la situación, cuando se pierde 1 paquete pero llegan 3 posteriores, no es muy grave por lo que decidimos retransmitir antes que bajar la cwnd a 1 con SS. A continuación se pasa a Fast Recovery.
 
+### Fast Recovery
+
+- Fijamos el umbral de la misma forma que en CA, ssthresh:= max(FlightSize, 2*MSS). El modo dura desde que retransmito el paquete perdido hasta que me llega su ACK.
+
+- *cwnd* = ssthresh + 3*MSS + X*MSS (se le suman 3 segmentos porque los que realmente los he asentido)
+(X = nº de ACK's repetidos)
+
+- Es raro tener un ssthresh > 4. A continuación se pasa a CA.
+
+(Si entre la retransmisión y el ACK correspondiente, hay presencia de paquetes enviados --> es seguro que ha habido un Fast Retransmit)
 
 
 
