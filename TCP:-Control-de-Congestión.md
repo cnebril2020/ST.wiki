@@ -95,7 +95,8 @@ Al contrario de UDP, TCP es:
 
 (Si entre la retransmisión y el ACK correspondiente, hay presencia de paquetes enviados --> es seguro que ha habido un Fast Retransmit)
 
+## Ejemplo de CA tras timeout o FR.
 
+<a href='https://postimg.cc/xkx1rh5f' target='_blank'><img src='https://i.postimg.cc/j5KwfrJ7/image.png' border='0' alt='image'/></a>
 
-
-
+En el primer gráfico se pierden al menos 14 paquetes (ya que si fueran 13 paquetes perdidos, habría 3 que han llegado, lo que resultaría en un FR) por eso se toman medidas tán drásticas, como lo es bajar el *cwnd* a 1.
