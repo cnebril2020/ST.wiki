@@ -100,3 +100,11 @@ Al contrario de UDP, TCP es:
 <a href='https://postimg.cc/xkx1rh5f' target='_blank'><img src='https://i.postimg.cc/j5KwfrJ7/image.png' border='0' alt='image'/></a>
 
 En el primer gráfico se pierden al menos 14 paquetes (ya que si fueran 13 paquetes perdidos, habría 3 que han llegado, lo que resultaría en un FR) por eso se toman medidas tán drásticas, como lo es bajar el *cwnd* a 1.
+
+## SACK's (parte opcional del protocolo)
+
+- En el establecimiento de conexión, tanto emisor como receptor, se tienen que poner de acuerdo en usar los SACKS's.
+
+- En campos opcionales de cabecera se añade que paquetes estoy asintiendo, aunque el nº de ACK no cambie.
+
+- El rango indicado en el SACK -> already asentidos.
