@@ -52,7 +52,7 @@
 
 - Las peticiones y respuestas por un proxy incluyen la cabecera: "Via: 1.0 myproxy.com"
 
-## Funcionamiento general de las caches.
+## Funcionamiento general de las caches
 
 - Los recursos pueden tener permisos/restricciones para las distintas cachés.
 
@@ -64,7 +64,9 @@
 
 - Bajo determinadas circunstancias (ej: desconexión de la red), se puede servir contenidos caducados desde una caché, es decir, sin revalidar.
 
-## Cabecera ```Cache-Control```.
+## Cabecera ```Cache-Control```
+
+EN LAS RESPUESTAS:
 
 - ```public```: se puede almacenar en caches de cualquier tipo
 
@@ -72,7 +74,83 @@
 
 - ```private```: se puede almacenar en caches privadas (si no viene nada solo en privadas).
 
+- ```max-age=X```: número X de segundos que el recurso tiene de vigencia
+
 - ```no-cache```: se tiene que servir revalidando el recurso previamente.
 
 - ```must-revalidate```: si el recurso caduca, HAY que revalidarlo (no puede servirse caducado bajo ninguna circunstancia).
+
+EN LAS PETICIONES:
+
+- ```no-cache```: el recurso no puede provenir de una caché sin haber sido revalidado (Age=0)
+- ```no-store```: quien reciba la petición no puede almacenar la respuesta
+- ```max-age=X```: el cliente sólo quiere una respuesta cacheada si su Age es menor o igual que X segundos (Age ≤ X segundos).
+
+(Tiene preferencia la cabecera mas restrictiva.)
+
+## Cabecera ETag
+
+- Identificador que válida la versión de un recurso. Se usa para saber si un recurso ha cambiado.
+
+- Se añade una cabecera 'If-none-match' al recurso pedido por el proxy al servidor, y, si no coincide el proxy tendrá que pedir el recurso de nuevo. Se considera validación fuerte. 
+
+## Cookies
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
