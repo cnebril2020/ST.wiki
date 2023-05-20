@@ -96,10 +96,14 @@ EN LAS PETICIONES:
 
 ## Cookies
 
+- Reconocimiento del cliente, gestión mediante cookies.
 
+- Una cookie se envía si:
+     * Está en vigencia, mirar el campo ```expires```.
+     * El servidor al que me gustaría enviarle la cookie coincide con el campo ```domain```.
+     * ```path```: para que peticiones es válida esta cookie. De recursos que empiecen estrictamente por ese path.
 
-
-
+(primero se envían las mas específicas)
 
 
 
