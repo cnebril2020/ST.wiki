@@ -86,7 +86,7 @@ Al contrario de UDP, TCP es:
 
 ### Fast Recovery
 
-- Fijamos el umbral de la misma forma que en CA, ssthresh:= max(FlightSize, 2*MSS). El modo dura desde que retransmito el paquete perdido hasta que me llega su ACK.
+- Fijamos el umbral de la misma forma que en CA, ssthresh:= max(FlightSize/2, 2*MSS). El modo dura desde que retransmito el paquete perdido hasta que me llega su ACK.
 
 - *cwnd* = ssthresh + 3*MSS + X*MSS (se le suman 3 segmentos porque los que realmente los he asentido)
 (X = nº de ACK's repetidos)
